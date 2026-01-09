@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Core\DBO\Account\" />
+    <Folder Include="Core\DBO\Expenses\" />
+    <Folder Include="Core\DTO\Account\" />
+    <Folder Include="Core\DTO\Expenses\" />
+    <Folder Include="Core\UIModel\Account\ResponseModel\" />
+    <Folder Include="Core\UIModel\Expenses\ResponseModel\" />
+  </ItemGroup>
+
+</Project>

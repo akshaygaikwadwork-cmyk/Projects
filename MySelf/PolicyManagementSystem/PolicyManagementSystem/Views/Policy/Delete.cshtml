@@ -1,0 +1,30 @@
+﻿@model PolicyManagementSystem.Models.Policy
+
+@{
+    ViewData["Title"] = "Delete Policy";
+}
+
+<h2>Confirm Delete</h2>
+
+<hr />
+
+<div class="mb-3">
+    <label class="form-label fw-bold">Policy Number:</label>
+    <div class="form-control-plaintext">@Model.PolicyNumber</div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-bold">Type:</label>
+    <div class="form-control-plaintext">@Model.Type</div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-bold">Policy Holder ID:</label>
+    <div class="form-control-plaintext">@Model.PolicyHolderId</div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

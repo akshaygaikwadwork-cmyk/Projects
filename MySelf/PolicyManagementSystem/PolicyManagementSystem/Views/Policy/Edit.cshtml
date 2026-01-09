@@ -1,0 +1,48 @@
+﻿@model PolicyManagementSystem.Models.Policy
+
+@{
+    ViewData["Title"] = "Edit Policy";
+}
+
+<h2>Edit Policy</h2>
+<hr />
+
+<form asp-action="Edit" enctype="multipart/form-data" method="post">
+    @* Hidden field for primary key *@
+    <input type="hidden" asp-for="Id" />
+
+    @* Validation summary *@
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="PolicyNumber" class="form-label"></label>
+        <input asp-for="PolicyNumber" class="form-control" />
+        <span asp-validation-for="PolicyNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label"></label>
+        <input asp-for="Type" class="form-control" />
+        <span asp-validation-for="Type" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PolicyHolderId" class="form-label"></label>
+        <select asp-for="PolicyHolderId" class="form-control" asp-items="ViewBag.PolicyHolders">
+            <option value="">-- Select Policy Holder --</option>
+        </select>
+        <span asp-validation-for="PolicyHolderId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label for="file" class="form-label">Replace Document</label>
+        <input type="file" name="file" id="file" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

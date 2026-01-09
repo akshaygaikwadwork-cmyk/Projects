@@ -1,0 +1,44 @@
+﻿@model PolicyManagementSystem.Models.Policy
+
+@{
+    ViewData["Title"] = "Policy Details";
+}
+
+<h2>Policy Details</h2>
+<hr />
+
+<div class="mb-3">
+    <label class="form-label fw-bold">Policy Number:</label>
+    <div class="form-control-plaintext">@Model.PolicyNumber</div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-bold">Type:</label>
+    <div class="form-control-plaintext">@Model.Type</div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-bold">Policy Holder ID:</label>
+    <div class="form-control-plaintext">@Model.PolicyHolderId</div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-bold">Start Date:</label>
+    <div class="form-control-plaintext">@Model.StartDate.ToString("yyyy-MM-dd")</div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-bold">Document:</label>
+    <div class="form-control-plaintext">
+        @if (!string.IsNullOrEmpty(Model.DocumentPath))
+        {
+            <a href="@Model.DocumentPath" target="_blank" class="link-primary">View Document</a>
+        }
+        else
+        {
+            <span class="text-muted">No document uploaded</span>
+        }
+    </div>
+</div>
+
+<a class="btn btn-secondary" asp-action="Index">Back</a>
